@@ -1,6 +1,6 @@
 #define HEIZUNG_PIN      16
 #define NTC_PIN          34
-#define NTC_SCHWELLE     2450     // 1750-1800 = 1-2 °C, 3000-3100 = Handwarm
+#define NTC_SCHWELLE     2450     // 1750-1800 = 1-2 °C, ~2435 = ~4,9 °C, 3000-3100 = Handwarm
 #define NTC_SAMPLES      5
 #define NTC_INTERVALL_MS 60000    // Messung alle 60 Sekunden = 1 Minute
 
@@ -16,7 +16,7 @@ void sensorTask(void *pvParameters) {
       vTaskDelay(pdMS_TO_TICKS(2));
     }
     int mittelwert = summe / NTC_SAMPLES;
-    float temperatur = map(mittelwert, 1750, 3100, 1, 28);  // grobe Schätzung der Temperatur
+    float temperatur = 3.23 + (mittelwert - 1905.0) * (4.88 - 3.23) / (2429 - 1905);  // grobe Schätzung der Temperatur
     zustand = (mittelwert < NTC_SCHWELLE);
     Serial.println(F("---------------------------"));
     Serial.print(F("NTC Mittelwert: "));
