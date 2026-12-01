@@ -1,7 +1,7 @@
 Schaltet einen GPIO in Abhängigkeit eines NTCs.  
 In meinem Fall wird eine Heizmatte für meinen LiFePO4-Akku eingeschaltet.  
 Das zweite Script misst zum Vergleich noch einen BME280 aus.  
-Das dritte ist auf Stromsparen optimiert, was nur Sinn macht, wenn der ESP32 nicht nur im Winter in Betrieb ist, da die Heizmatten den meisten Strom brauchen.  
+Das dritte ist noch buggy, aber auf Stromsparen optimiert, was nur Sinn macht, wenn der ESP32 nicht nur im Winter in Betrieb ist, da die Heizmatten den meisten Strom brauchen.  
 Der Wert des NTCs wird durch fünf Messungen gemittelt.  
 Achtung, der NTC misst nicht linear und ist auf niedrige Temperaturen (0-7 °C) eingestellt (max. 0,2 - 0,3 °C Abweichung).  
 Bei 20 °C ist die Differenz aber schon bei max. 2 °C, muss also auf die Anforderung kalibiert werden.  
