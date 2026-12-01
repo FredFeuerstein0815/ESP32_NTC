@@ -1,4 +1,5 @@
 Schaltet einen GPIO in Abhängigkeit eines NTCs.  
+In meinem Fall wird eine Heizmatte für meinen LiFePO4-Akku eingeschaltet.  
 Das zweite Script misst zum Vergleich noch einen BME280 aus.  
 Der Wert des NTCs wird durch fünf Messungen gemittelt.  
 Auf der seriellen Konsole werden die Werte ausgegeben, z.B.:  
