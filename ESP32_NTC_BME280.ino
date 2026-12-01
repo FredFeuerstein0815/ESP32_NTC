@@ -2,7 +2,7 @@
 
 #define HEIZUNG_PIN 16
 #define NTC_PIN 34
-#define NTC_SCHWELLE 2000  // 1750-1800 = 1-2 °C, ~2435 = ~4,9 °C, 3000-3100 = Handwarm
+#define NTC_SCHWELLE 2000  // 1750-1800 = 1-2 °C, 2013 = ~5,95 °C, 2106 = ~7,29 °C, 2243 = ~10.31 °C, 2414 = ~12,9 °C, 2552 = ~16,78 °C, 2645 = ~18,85 °C, 3000-3100 = Handwarm
 #define NTC_SAMPLES 5
 #define NTC_INTERVALL_MS 60000  // Messung alle 60 Sekunden
 #define BME_INTERVALL_MS 60000  // Messung alle 60 Sekunden
@@ -49,7 +49,8 @@ void ntcTask(void *pvParameters) {
       vTaskDelay(pdMS_TO_TICKS(2));
     }
     int mittelwert = summe / NTC_SAMPLES;
-    float temperatur = 3.23 + (mittelwert - 1905.0) * (4.88 - 3.23) / (2429 - 1905);
+    // bekannte niedrige Temp (nT)         Wert bnT,   bhT,    bnT,  Wert bhT, Wert zu bnT
+    float temperatur = 3.23 + (mittelwert - 1905.0) * (5.98 - 3.23) / (2022 - 1905);
     zustand = (mittelwert < NTC_SCHWELLE);
     Serial.println(F("-------------------------------"));
     Serial.print(F("NTC Mittelwert: "));
