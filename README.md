@@ -19,7 +19,7 @@ Bzw.:
 
 NTC-Wert: 1982  
 NTC-Temperatur:    5.0 °C  
------------  
+
 Temperatur:  5.2 °C  
 Luftdruck: 1000.5 hPa  
 Luftfeuchtigkeit: 69.8 %  
