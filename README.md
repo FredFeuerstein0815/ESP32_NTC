@@ -17,11 +17,10 @@ Widerstand: 330 kOhm
 
 Bzw.:
 
-Temperatur: 19.52 °C  
-Luftdruck: 985.66 hPa  
-Luftfeuchtigkeit: 55.40 %  
-  
-NTC Mittelwert: 2676  
-Geschätzte Temperatur: 19.00 °C  
-Warm genug  
-Heizung ist aus  
+NTC-Wert: 1982  
+NTC-Temperatur:    5.0 °C  
+-----------  
+Temperatur:  5.2 °C  
+Luftdruck: 1000.5 hPa  
+Luftfeuchtigkeit: 69.8 %  
+Heizung an  
