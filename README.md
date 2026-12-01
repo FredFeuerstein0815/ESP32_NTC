@@ -2,7 +2,8 @@ Schaltet einen GPIO in Abhängigkeit eines NTCs.
 In meinem Fall wird eine Heizmatte für meinen LiFePO4-Akku eingeschaltet.  
 Das zweite Script misst zum Vergleich noch einen BME280 aus.  
 Der Wert des NTCs wird durch fünf Messungen gemittelt.  
-Achtung, der NTC misst nicht linear und ist auf niedrige Temperaturen (0-10 °C) eingestellt.  
+Achtung, der NTC misst nicht linear und ist auf niedrige Temperaturen (0-7 °C) eingestellt (<0,2 °C Abweichung).  
+Bei 20 °C ist die Differenz bei fast 2 °C, muss also auf die realen Bedingungen kalibiert werden.  
 Auf der seriellen Konsole werden die Werte ausgegeben, z.B.:  
 
 NTC Mittelwert: 2265  
