@@ -46,21 +46,12 @@ void setup() {
 
     pinMode(NTC_PIN, INPUT);
     heizung_init();
-
     Wire.begin(21, 22);
     bme_ok = bme.begin(0x76);
-
-#if DEBUG
-    Serial.println(bme_ok ? F("\nBME280 gefunden") : F("\nKein BME280 gefunden\n"));
-    Serial.print(F("Der gültige Bereich des NTC ist "));
-    Serial.print(NTC_MIN);
-    Serial.print(F(" – "));
-    Serial.print(NTC_MAX);
-    Serial.println(F("\n"));
-#endif
 }
 
 void loop() {
+    heizung_setzen(heizung_an);
     long summe = 0;
     for (uint8_t i = 0; i < NTC_SAMPLES; i++) {
         summe += analogRead(NTC_PIN);
@@ -81,15 +72,14 @@ void loop() {
         float rt = bme.readTemperature();
         float rp = bme.readPressure() * 0.01f;
         float rh = bme.readHumidity();
-        if (rt == rt && rp == rp && rh == rh) {   // NaN-Check
+        if (rt == rt && rp == rp && rh == rh) {
             t = rt;  p = rp;  h = rh;
         }
     }
 
-#if DEBUG
-    Serial.print(F("Der Wert des NTCs ist "));
+    #if DEBUG
+    Serial.print(F("\nDer Wert des NTCs ist "));
     Serial.print(mittel);
-
     if (ntc_fehler) {
         Serial.print(F(", also außerhalb von "));
         Serial.print(NTC_MIN);
@@ -102,10 +92,17 @@ void loop() {
         Serial.print(F(" °C"));
     }
     Serial.print(heizung_an ? F("\nHeizung ist an,") : F("\nHeizung ist aus,"));
-    Serial.println(F(" gehe jetzt schlafen…\n"));
+    bool heizung = 0;
+    heizung = digitalRead(HEIZUNG_PIN);
+    Serial.print(F("\nHeizungs-GPIO ist in Wirklichkeit: "));
+    if (heizung == HIGH) {
+        Serial.print("HIGH\n");
+    } else {
+        Serial.print("LOW\n");
+    }
+    Serial.println(F("Gehe jetzt schlafen…\n"));
     Serial.flush();
-#endif
-
+    #endif
     uint64_t zeit_ns = (uint64_t)MESS_INTERVALL_MIN * 60ULL * 1000000ULL;
     esp_sleep_enable_timer_wakeup(zeit_ns);
     esp_light_sleep_start();
