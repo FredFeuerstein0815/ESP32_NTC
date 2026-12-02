@@ -46,7 +46,6 @@ void setup() {
 
     pinMode(NTC_PIN, INPUT);
     heizung_init();
-    Wire.begin(21, 22);
     bme_ok = bme.begin(0x76);
 }
 
@@ -75,6 +74,9 @@ void loop() {
         if (rt == rt && rp == rp && rh == rh) {
             t = rt;  p = rp;  h = rh;
         }
+        Serial.printf("\nBME280\nTemperatur: %.2f °C\nLuftdruck: %.2f hPa\nLuftfeuchtigkeit: %.2f %%\n",rt, rp, rh);
+    } else {
+        Serial.print(F("\nKeinen BME280 gefunden\n "));
     }
 
     #if DEBUG
@@ -87,7 +89,7 @@ void loop() {
         Serial.print(NTC_MAX);
         Serial.print(F(", schalte Heizung aus."));
     } else {
-        Serial.print(F("Temperatur: "));
+        Serial.print(F("\nTemperatur: "));
         Serial.print(temp_ntc, 1);
         Serial.print(F(" °C"));
     }
