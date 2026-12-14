@@ -24,3 +24,5 @@ Temperatur:  5.2 °C
 Luftdruck: 1000.5 hPa  
 Luftfeuchtigkeit: 69.8 %  
 Heizung an  
+
+![ntc_plot](https://github.com/FredFeuerstein0815/ESP32_NTC/blob/main/ntc_plot.png)
